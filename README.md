@@ -203,7 +203,6 @@ Alternatively, the two notebooks under `notebooks/` reproduce the full pipeline 
 - Planned: deeper KG integration (joint network-graph + ATT&CK-KG representation learning), streaming deployment, multi-tactic zero-day evaluation, explicit tactic-transition modelling.
 
 ---
-``
 
 ## Acknowledgements
 
