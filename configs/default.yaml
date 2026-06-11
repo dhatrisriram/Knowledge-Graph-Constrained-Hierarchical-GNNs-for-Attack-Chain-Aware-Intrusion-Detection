@@ -1,0 +1,58 @@
+seed: 42
+
+data:
+  cicids_root: data/cicids2018
+  attack_kg: data/enterprise-attack.json
+  split: [0.70, 0.15, 0.15]
+
+encoder:            # HGT
+  hidden_dim: 128
+  num_heads: 4
+  num_layers: 2
+  time_dim: 32
+  memory_dim: 64
+  dropout: 0.3
+  neighbors: [15, 10]      # hop-1 / hop-2 sampling
+  loader_batch_size: 2048
+
+classifier:
+  hidden_dim: 256
+  dropout: 0.3
+
+loss:
+  alpha: 1.0               # tactic
+  beta: 1.0                # technique
+  gamma: 1.0               # sub-technique
+  delta: 0.3               # ATT&CK KG consistency penalty  <- the key knob
+  focal_gamma: 2.0
+  class_weight_cap: 8.0
+
+train:
+  batch_size: 512
+  steps_per_epoch: 400
+  max_epochs: 60
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  early_stop_patience: 10
+
+inference:
+  confidence_threshold: 0.75   # tuned on validation
+
+diffpool:
+  window_size: 50
+  num_clusters: 10
+  hidden_dim: 64
+  epochs: 20
+  batch_size: 32
+  lambda_link: 0.1
+  max_benign_frac: 0.5
+
+chain_lstm:
+  seq_len: 5
+  hidden_dim: 128
+  n_layers: 2
+  n_per_class_train: 5000
+  n_per_class_test: 1000
+
+stix_kg:
+  max_distance: 5

@@ -1,0 +1,20 @@
+# Core
+torch>=2.1
+torch-geometric>=2.4
+
+# PyG sparse extensions — install with the wheel index matching your torch+CUDA build, e.g.:
+#   pip install pyg_lib torch_scatter torch_sparse -f https://data.pyg.org/whl/torch-2.1.0+cu118.html
+# (left out of pinned deps intentionally)
+
+# Data & scientific stack
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+networkx>=3.1
+
+# Utilities & plotting
+requests>=2.31
+tqdm>=4.66
+matplotlib>=3.7
+seaborn>=0.13
+pyyaml>=6.0

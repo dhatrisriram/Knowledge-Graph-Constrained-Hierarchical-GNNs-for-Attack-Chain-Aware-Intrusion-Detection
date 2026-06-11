@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data — too large / licensed, never commit
+data/
+*.csv
+*.parquet
+enterprise-attack.json
+
+# Model artefacts & cached embeddings
+*.pt
+*.pth
+*.ckpt
+all_flow_embs.pt
+checkpoints/
+results/*.pt
+
+# Logs & outputs
+*.zip
+wandb/
+logs/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
